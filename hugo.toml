@@ -11,7 +11,7 @@ disableKinds = ['taxonomy', 'term', 'section']
 [markup.highlight]
 codeFences = true
 guessSyntax = true
-style = 'dracula'
+style = 'doom-one'
 noClasses = true
 
 [params]
