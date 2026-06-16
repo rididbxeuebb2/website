@@ -56,14 +56,13 @@ jobs:
          - name: Run OpenCode
            shell: bash
            env:
+              CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+              CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
               OPENCODE_ENABLE_EXA: 1
               PROMPT: ${{ inputs.prompt || 'No additional instructions.' }}
            run: |
               set -euo pipefail
-              if ! printf '%s\n' "$PROMPT" | opencode run --model openai/gpt-5.4-mini --variant high; then
-                 printf 'OpenAI model failed, falling back to opencode/minimax-m2.5-free\n' >&2
-                 printf '%s\n' "$PROMPT" | opencode run --model opencode/minimax-m2.5-free
-              fi
+              printf '%s\n' "$PROMPT" | opencode run --model cloudflare-workers-ai/@cf/moonshotai/kimi-k2.6
 
          - name: Refresh OpenCode auth secret
            if: success()
