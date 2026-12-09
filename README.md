@@ -1,1 +1,3 @@
-<img width="1402" height="1122" alt="slop" src="https://github.com/user-attachments/assets/2a9c544b-17f6-41ae-92d5-332a0e2255f9" />
+<p align="center">
+   <img width="720" alt="slopoverflow" src="https://github.com/user-attachments/assets/43a0a155-8c84-4127-8201-62a9e01a8c77" />
+</p>

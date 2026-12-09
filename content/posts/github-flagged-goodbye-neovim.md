@@ -1,5 +1,5 @@
 ---
-title: "GitHub Flagged My Account at 7:15 PM and All I Can Do Is Say Goodbye"
+title: 'GitHub Flagged My Account at 7:15 PM and All I Can Do Is Say Goodbye'
 date: 2026-07-13
 description: 'An email from no-reply@github.com at 7:15 PM on June 17 just deleted my entire professional identity. This is my eulogy, my love letter, and my middle finger all rolled into one.'
 ---

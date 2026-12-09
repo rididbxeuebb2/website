@@ -26,7 +26,7 @@ jobs:
 
       steps:
          - name: Checkout repository
-           uses: actions/checkout@v6
+           uses: actions/checkout@v7
            with:
               ref: ${{ github.ref_name }}
               fetch-depth: 0
@@ -45,34 +45,22 @@ jobs:
          - name: Restore OpenCode auth
            shell: bash
            env:
-              OPENCODE_AUTH_JSON_B64: ${{ secrets.OPENCODE_AUTH_JSON_B64 }}
+              OPENCODE_AUTH_JSON: ${{ secrets.OPENCODE_AUTH_JSON }}
            run: |
               set -euo pipefail
               dir="${XDG_DATA_HOME:-$HOME/.local/share}/opencode"
               mkdir -p "$dir"
-              printf '%s' "$OPENCODE_AUTH_JSON_B64" | base64 -d > "$dir/auth.json"
+              printf '%s' "$OPENCODE_AUTH_JSON" > "$dir/auth.json"
               chmod 600 "$dir/auth.json"
 
          - name: Run OpenCode
            shell: bash
            env:
-              CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-              CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
               OPENCODE_ENABLE_EXA: 1
               PROMPT: ${{ inputs.prompt || 'No additional instructions.' }}
            run: |
               set -euo pipefail
-              printf '%s\n' "$PROMPT" | opencode run --model cloudflare-workers-ai/@cf/moonshotai/kimi-k2.6
-
-         - name: Refresh OpenCode auth secret
-           if: success()
-           shell: bash
-           env:
-              GH_TOKEN: ${{ secrets.MY_GH_TOKEN }}
-           run: |
-              set -euo pipefail
-              file="${XDG_DATA_HOME:-$HOME/.local/share}/opencode/auth.json"
-              gh secret set OPENCODE_AUTH_JSON_B64 --body "$(base64 -w 0 < "$file")"
+              printf '%s\n' "$PROMPT" | opencode run --model opencode/deepseek-v4.1-flash-free
 
          - name: Run deno fmt
            run: deno fmt --no-config --ignore=**/*.html --indent-width 3 --line-width 69420 --prose-wrap preserve --single-quote true .
@@ -102,8 +90,8 @@ jobs:
               git commit -m "Add generated blog post"
               git push origin HEAD:${{ github.ref_name }}
 
-              if [ -n "$LATEST_POST" ]; then
-                 SLUG=$(basename "$LATEST_POST" .md)
-                 URL="https://rididbxeuebb.pages.dev/posts/$SLUG/"
-                 gh issue create --repo octocat/Hello-World --title "🚨 New article published 😫" --body "A new article has been published: $URL"
-              fi
+              # if [ -n "$LATEST_POST" ]; then
+              #    SLUG=$(basename "$LATEST_POST" .md)
+              #    URL="https://rididbxeuebb.pages.dev/posts/$SLUG/"
+              #    gh issue create --repo octocat/Hello-World --title "🚨 New article published 😫" --body "A new article has been published: $URL"
+              # fi
