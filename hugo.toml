@@ -15,5 +15,6 @@ style = 'doom-one'
 noClasses = true
 
 [params]
+github = 'https://github.com/rididbxeuebb2'
 tagline = 'Powered by Neovim, black coffee, and unadulterated rage against modern web bloat.'
 description = 'An unhinged dumping ground for a developer who is one npm install away from a psychotic break. No sanitized corporate bullshit, just pure terminal supremacy.'

@@ -29,9 +29,14 @@
     <header class="site-header">
       <div class="site-shell flow">
         <p class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
-        {{ with site.Home.OutputFormats.Get "rss" }}
-          <p class="site-feed"><a href="{{ .RelPermalink }}">RSS</a></p>
-        {{ end }}
+        <p class="site-feed">
+          {{ with site.Params.github }}
+            <a href="{{ . }}" rel="me">GitHub</a>
+          {{ end }}
+          {{ with site.Home.OutputFormats.Get "rss" }}
+            <a href="{{ .RelPermalink }}">RSS</a>
+          {{ end }}
+        </p>
       </div>
     </header>
     {{ block "main" . }}{{ end }}
