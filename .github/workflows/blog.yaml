@@ -37,30 +37,19 @@ jobs:
               hugo-version: 'latest'
 
          - name: Setup OpenCode
-           run: curl -fsSL https://opencode.ai/install | bash
+           run: curl -fsSL https://opencode.ai/v2/install | bash
 
          - name: Setup Deno
            uses: denoland/setup-deno@v2
 
-         - name: Restore OpenCode auth
-           shell: bash
-           env:
-              OPENCODE_AUTH_JSON: ${{ secrets.OPENCODE_AUTH_JSON }}
-           run: |
-              set -euo pipefail
-              dir="${XDG_DATA_HOME:-$HOME/.local/share}/opencode"
-              mkdir -p "$dir"
-              printf '%s' "$OPENCODE_AUTH_JSON" > "$dir/auth.json"
-              chmod 600 "$dir/auth.json"
-
          - name: Run OpenCode
            shell: bash
            env:
-              OPENCODE_ENABLE_EXA: 1
+              OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
               PROMPT: ${{ inputs.prompt || 'No additional instructions.' }}
            run: |
               set -euo pipefail
-              printf '%s\n' "$PROMPT" | opencode run --model opencode/deepseek-v4.1-flash-free
+              printf '%s\n' "$PROMPT" | opencode run --standalone --model opencode/deepseek-v4.1-flash-free
 
          - name: Run deno fmt
            run: deno fmt --no-config --ignore=**/*.html --indent-width 3 --line-width 69420 --prose-wrap preserve --single-quote true .
