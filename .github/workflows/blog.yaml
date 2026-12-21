@@ -46,6 +46,7 @@ jobs:
            shell: bash
            env:
               OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+              EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
               PROMPT: ${{ inputs.prompt || 'No additional instructions.' }}
            run: |
               set -euo pipefail
